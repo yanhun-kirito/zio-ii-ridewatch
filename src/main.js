@@ -2,7 +2,7 @@ import * as T from '../vendor/three/three.module.min.js'
 import { build } from './model/ridewatch.js'
 import { software } from './software.js'
 import { applyFinish } from './finish.js'
-import { wake, say, mute } from './audio.js'
+import { createAudio } from './audio.js'
 const box = document.getElementById('ridewatch'),
   canvas = box.querySelector('canvas'),
   scene = new T.Scene(),
@@ -22,7 +22,9 @@ try {
     const ext = probe.getExtension('WEBGL_debug_renderer_info')
     const useCPU =
       ext &&
-      /SwiftShader|llvmpipe|softpipe|software rasterizer/i.test(probe.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+      /SwiftShader|llvmpipe|softpipe|software rasterizer/i.test(
+        probe.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+      )
     probe.getExtension('WEBGL_lose_context')?.loseContext()
     if (!useCPU) renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true })
   }
@@ -42,7 +44,7 @@ function pivot(src, dest, x, y, z, name) {
 }
 pivot(left, keycap, -14, 267, -39, 'D9 upper rocker')
 pivot(right, rotor, 257.25, 7, -18, 'D3 crown /')
-applyFinish(T, model)
+await applyFinish(T, model)
 
 let env = document.createElement('canvas')
 env.width = 1024
@@ -101,6 +103,7 @@ lamp(-500, 580, 250, 0xc3dcff, 1.03)
 lamp(280, 840, -450, 0xe3faff, 2.23)
 
 const [sound, clearAudio] = box.querySelectorAll('input')
+const { wake, say, mute } = createAudio(sound, clearAudio, notify)
 const [pressBtn, turnBtn, pullBtn] = box.querySelectorAll('button'),
   choice = box.querySelector('select'),
   status = box.querySelector('[role=status]')
@@ -199,7 +202,7 @@ function notify(msg = '', time = 1200) {
   ui()
 }
 // Keep only the current tab's view, stable detents and sound settings.
-const storageKey = 'ridewatch-v15'
+const storageKey = 'ridewatch-v15-full'
 function save() {
   clearTimeout(saveID)
   saveID = setTimeout(() => {
@@ -316,7 +319,8 @@ function hit(p) {
   let area = (center, a, b, pad = 0) =>
     Math.hypot((p.x - center.x) / Math.max(a * scale, pad), (p.y - center.y) / Math.max(b * scale, pad)) <= 1
   if (pitch > -0.43 && area(point(keycap, 0, 9), 64, 41, 23)) return 'key'
-  if (Math.sin(yaw) > -0.58 && area(point(rotor, 6), 68 + 35 * Math.abs(Math.sin(yaw)), 116, 23)) return 'turn'
+  if (Math.sin(yaw) > -0.58 && area(point(rotor, 6), 68 + 35 * Math.abs(Math.sin(yaw)), 116, 23))
+    return 'turn'
   let l = point(left),
     r = point(right)
   if (area(l, 261, 277) || area(r, 260, 275) || area(point(face), 260, 238)) {
@@ -337,7 +341,7 @@ function settle(k, to) {
   if ((k === 'cover' && !to) || (k === 'pull' && !to && !wasJoined)) cue(3)
   if (k === 'pull' && to && wasJoined) {
     cue(2)
-    notify('双盘已分离')
+    notify('双盘已分离 · ジオウ！', clearAudio.checked ? 3273 : 3396)
   } else notify()
   if (k === 'pull') wasJoined = !to
   save()
@@ -447,7 +451,10 @@ function push() {
   } else spring = { from: down, to: 1, begin: uptime, ms: 62 }
   lastSay = 1 - lastSay
   cue(lastSay)
-  notify(lastSay ? '顶键 · 形态介绍' : '顶键 · 时王二阶')
+  notify(
+    lastSay ? 'ライドウォッチⅡでパワーアップ！' : 'ジオウⅡ！',
+    lastSay ? 9378 : clearAudio.checked ? 5906 : 5878,
+  )
   invalidate()
   save()
 }
@@ -732,7 +739,7 @@ function resize() {
   draw()
 }
 function cue(id) {
-  if (sound.checked) say(id, clearAudio.checked)
+  if (sound.checked) say(id)
 }
 sound.onchange = () => {
   mute()
@@ -742,7 +749,7 @@ sound.onchange = () => {
 clearAudio.onchange = () => {
   mute()
   lastSay = 1
-  notify(clearAudio.checked ? '清亮提示音' : '标准提示音')
+  notify(clearAudio.checked ? '清晰版 · 启动和分离音' : '原版音效')
   save()
 }
 restore()

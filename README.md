@@ -2,7 +2,7 @@
 
 非官方的交互式 3D 网页项目，复现二阶表盘的顶部按钮、侧面旋钮和双盘拆合。
 
-**V15 公开版** 已导入可运行页面和程序化模型。入口是 [index.html](./index.html)。浏览器在本地生成模型、表面图案和提示音，运行时不需要下载其他资源。
+**V15 完整版** 使用与 V15 预览相同的表面贴图和六段录音。静态部署时请发布仓库根目录，保留 `assets/`、`src/`、`vendor/` 和根目录的页面文件。入口是 [index.html](./index.html)，无需构建或外部服务。首次按键或操作旋钮后启动播放。
 
 ## 本地启动
 
@@ -28,14 +28,14 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 - 拖动空白处旋转视角，滚轮或双指缩放。右键拖动或按住 Shift 拖动可平移。
 - 双击空白处恢复当前视角。下拉菜单可切换正面、背面、顶部和部件特写，分离后可查看触点。
-- 用 Tab 选中操作按钮，再用空格或 Enter 操作。提示音可以关闭。
-- 当前标签页会在会话存储可用时记住视角、开合状态和提示音设置。
+- 用 Tab 选中操作按钮，再用空格或 Enter 操作。音效可以关闭。
+- 当前标签页会在会话存储可用时记住视角、开合状态和音效设置。
 
 ## 版本与素材
 
-- V15 预览已实现双音源切换。默认使用上一版音效，清晰模式替换启动音和分离音。后续工作只调研和试听了素材，没有更新可玩入口。
-- 公开版保留了顶键两种提示、分离、旋钮和卡扣的触发时机。Scratch 项目及其他资源包里的录音均未收录。改用 Web Audio 实时合成的短提示音，勾选「清亮版」会改变启动和分离提示音。没有原版语音。
-- 原表盘贴图由原创钟面和金属纹理替代。背面由商品照片提取的二维码改为不可扫描的装饰线。未包含商品参考图或音频素材包。
+- 默认启动语音、形态介绍、分离音和旋钮声来自 [LovekovGaming 的 Kamen-Rider-Craft-Sounds](https://github.com/LovekovGaming/Kamen-Rider-Craft-Sounds) v2026.11.22 资源包，经转码用于浏览器播放。
+- 「清晰版」切换启动和分离两段录音，形态介绍和机械音保持不变。`call.mp3`、`split.mp3` 来自 [vga19pc240019 的 Scratch 项目](https://scratch.mit.edu/projects/1221963662/)，做了电平匹配和转码，按 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) 标注来源和改编。第三方原始录音及图案的权利归各自权利人。
+- 正面及银色外圈使用 V15 的 `assets/art.webp`，背部标签和编号由模型几何生成。
 - 装填、待机和变身流程所需的音效已做过素材调研。尚未实现腰带、装填联动、待机和变身流程。
 
 ## 文件与依赖
@@ -45,9 +45,9 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | [index.html](./index.html)、[style.css](./style.css)、[dial.svg](./dial.svg) | 页面、样式和图标 |
 | [src/main.js](./src/main.js) | 场景、交互、复位和视角 |
 | [src/model/ridewatch.js](./src/model/ridewatch.js) | V15 的左右盘和滑盖几何，运行时构建，无需另找 GLB |
-| [src/finish.js](./src/finish.js)、[src/audio.js](./src/audio.js) | 程序绘制的表面和合成提示音 |
+| [src/finish.js](./src/finish.js)、[src/audio.js](./src/audio.js) | 加载贴图和播放录音 |
 | [src/software.js](./src/software.js) | 无硬件 WebGL 加速时的 Canvas 软件渲染 |
 | [vendor/three/](./vendor/three/) | Three.js 0.160.0 浏览器模块，附 [MIT 许可](./vendor/three/LICENSE) |
 | [src/model/letters.js](./src/model/letters.js) | 背面刻字使用的 Noto Sans CJK JP 字形轮廓子集，附 [SIL OFL 1.1](./src/model/OFL.txt) |
 
-第三方许可仅适用于各自文件。本项目暂未选择开源许可证。第三方录音与参考图片不随本仓库分发。该项目不隶属于万代或东映。
+第三方许可仅适用于各自文件。本项目暂未选择开源许可证。未附带完整资源包和原始参考照片。该项目不隶属于万代或东映。
