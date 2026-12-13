@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>时王二阶表盘 · Zi-O II Ridewatch</title>
+    <link rel="icon" href="./dial.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main id="ridewatch">
+      <header>
+        <div>
+          <p class="eyebrow">ZI-O II &nbsp; / &nbsp; RIDEWATCH</p>
+          <h1>时王二阶表盘</h1>
+        </div>
+        <div class="options">
+          <select aria-label="观察视角">
+            <option>把玩视角</option>
+            <option>正面</option>
+            <option>背面</option>
+            <option>顶部</option>
+            <option>顶键特写</option>
+            <option>旋钮特写</option>
+            <option>连接处</option>
+            <option>左盘特写</option>
+            <option>右盘特写</option>
+            <option disabled>触点特写</option>
+          </select>
+          <label><input type="checkbox" checked />提示音</label>
+          <label><input type="checkbox" />清亮版</label>
+        </div>
+      </header>
+      <canvas
+        role="img"
+        aria-label="时王二阶双表盘，可直接操作模型，也可使用下方按钮"
+        aria-describedby="help"
+      ></canvas>
+      <p role="status" aria-live="polite">双盘合拢</p>
+      <div class="actions">
+        <button type="button">按顶键</button>
+        <button type="button">拧旋钮</button>
+        <button type="button" disabled>拔开双盘</button>
+      </div>
+      <p id="help">
+        按左上顶键，顺时针拧右侧旋钮。表盖滑开后，向外拉开双盘。<br />拖动空白处旋转视角，滚轮或双指缩放。
+      </p>
+      <footer>V15 公开版 · 原创提示音与占位表面图案 · 非官方作品</footer>
+      <noscript>请启用 JavaScript 以加载表盘。</noscript>
+    </main>
+  </body>
+</html>
